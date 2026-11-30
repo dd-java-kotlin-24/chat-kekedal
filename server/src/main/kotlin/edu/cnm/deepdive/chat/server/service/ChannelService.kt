@@ -9,6 +9,15 @@ import java.util.UUID
 interface ChannelService {
 
     /**
+     * Returns the Channel referenced by key.
+     *
+     * @param key stable internal identifier for the [Channel].
+     * @return [Channel] referenced by [key].
+     * @throws NoSuchElementException if [key] does not reference an existing [Channel].
+     */
+    fun get(key: UUID): Channel
+
+    /**
      * Returns a list, in case-insensitive alphabetical order by name, of all [channels][Channel].
      *
      * @return [List] of [channels][Channel].
