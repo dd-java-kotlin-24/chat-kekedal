@@ -1,0 +1,45 @@
+package edu.cnm.deepdive.chat.server.service
+
+import edu.cnm.deepdive.chat.server.model.entity.Channel
+import java.util.UUID
+
+/**
+ * Declares operations thatr may be performed on [Channel] instances.
+ */
+interface ChannelService {
+
+    /**
+     * Returns a list, in case-insensitive alphabetical order by name, of all [channels][Channel].
+     *
+     * @return [List] of [channels][Channel].
+     */
+    fun list(): List<Channel>
+
+    /**
+     * Adds [channel] to the system, and returns the fully populated [Channel] instance.
+     *
+     * @param [channel] partially-specified (name and description) [Channel].
+     * @return fully-specified (with key and timestamp) [Channel].
+     */
+    fun add(channel: Channel): Channel
+
+    /**
+     * Updates the [Channel] referenced by [key] with the data contained in [channel], storing the
+     * result in the database.
+     *
+     * @param key stable external identifier for the [Channel] to be updated.
+     * @param channel [Channel] containing updated name and description.
+     * @return Updated [Channel].
+     * @throws NoSuchElementException if no channel with the specified [key] exists.
+     */
+    fun update(key: UUID, channel: Channel): Channel
+
+    /**
+     * Deletes the [Channel] referenced by [key].
+     *
+     * @param key stable external identifier for the [Channel] to be deleted.
+     * @throws NoSuchElementException if no channel with the specified [key] exists.
+     */
+    fun delete(key: UUID)
+
+}
