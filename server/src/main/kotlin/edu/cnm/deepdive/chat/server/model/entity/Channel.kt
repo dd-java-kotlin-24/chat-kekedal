@@ -26,7 +26,7 @@ import kotlin.time.Instant
     ]
 )
 class Channel(
-    @Column(unique = true, updatable = false, nullable = false, length = 50)
+    @Column(unique = true, updatable = true, nullable = false, length = 50)
     var name: String,
 
     @Column(nullable = true, updatable = true)
