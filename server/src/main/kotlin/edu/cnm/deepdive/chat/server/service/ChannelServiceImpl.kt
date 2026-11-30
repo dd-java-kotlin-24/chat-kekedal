@@ -15,6 +15,10 @@ class ChannelServiceImpl(
     private val repository: ChannelRepository
 ) : ChannelService {
 
+    override fun get(key: UUID): Channel =
+        repository.getChannelByExternalKey(key)
+            ?: throw NoSuchElementException("No channel with key $key")
+
     override fun list(): List<Channel> =
         repository.findAll(Sort.by(Sort.Order.asc("name").ignoreCase()))
 
@@ -23,8 +27,7 @@ class ChannelServiceImpl(
 
     @Transactional
     override fun update(key: UUID, channel: Channel): Channel {
-        val existing = repository.getChannelByExternalKey(key)
-            ?: throw NoSuchElementException("No channel with key $key")
+        val existing = get(key)
         existing.name = channel.name
         existing.description = channel.description
         return repository.save(existing)
@@ -32,9 +35,7 @@ class ChannelServiceImpl(
 
     @Transactional
     override fun delete(key: UUID) {
-        val existing = repository.getChannelByExternalKey(key)
-            ?: throw NoSuchElementException("No channel with key $key")
-        repository.delete(existing)
+        repository.delete(get(key))
     }
 
 }

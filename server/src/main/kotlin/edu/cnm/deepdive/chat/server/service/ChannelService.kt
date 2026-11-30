@@ -11,7 +11,7 @@ interface ChannelService {
     /**
      * Returns the Channel referenced by key.
      *
-     * @param key stable internal identifier for the [Channel].
+     * @param key stable external identifier for the [Channel].
      * @return [Channel] referenced by [key].
      * @throws NoSuchElementException if [key] does not reference an existing [Channel].
      */

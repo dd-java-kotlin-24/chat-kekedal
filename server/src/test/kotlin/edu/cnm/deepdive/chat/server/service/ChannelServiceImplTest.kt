@@ -30,6 +30,27 @@ class ChannelServiceImplTest {
     }
 
     @Test
+    fun get_existingChannel_returnsIt() {
+        val key = UUID.randomUUID()
+        val existing = Channel("general")
+        `when`(repository.getChannelByExternalKey(key)).thenReturn(existing)
+
+        val result = service.get(key)
+
+        assertSame(existing, result)
+    }
+
+    @Test
+    fun get_missingChannel_throwsNoSuchElementException() {
+        val key = UUID.randomUUID()
+        `when`(repository.getChannelByExternalKey(key)).thenReturn(null)
+
+        assertThrows<NoSuchElementException> {
+            service.get(key)
+        }
+    }
+
+    @Test
     fun list_requestsCaseInsensitiveSortByName() {
         val channels = listOf(Channel("alpha"), Channel("Beta"))
         `when`(repository.findAll(any(Sort::class.java))).thenReturn(channels)
