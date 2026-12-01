@@ -1,0 +1,20 @@
+server:
+  forward-headers-strategy: framework
+  port: 18181
+  servlet:
+    context-path: /chat
+
+spring:
+  application:
+    name: service
+
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+  web:
+    error:
+      include-message: always
+
+#  TODO: Add keys for file upload limits and security.
+
