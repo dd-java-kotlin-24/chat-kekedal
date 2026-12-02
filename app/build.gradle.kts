@@ -45,6 +45,8 @@ android {
             "de.mannodermaus.junit5.AndroidJUnit5Builder"
 
         resValue("string", "app_name", project.property("appName") as String)
+        resValue("string", "client_id", getLocalProperty("client-id"))
+
 
     }
 
@@ -149,15 +151,15 @@ dependencies {
 
     // Android/Google authentication libraries
     // implementation(libs.play.auth) // Legacy
-    // implementation(libs.credentials)
-    // implementation(libs.credentials.play.services)
-    // implementation(libs.googleid)
+     implementation(libs.credentials)
+     implementation(libs.credentials.play.services)
+     implementation(libs.googleid)
 
     // Retrofit (REST client) with Gson & RxJava integration
     // implementation(libs.retrofit.core)
     // implementation(libs.retrofit.converter.gson)
-    // implementation(libs.retrofit.converter.moshi)
-    // implementation(libs.retrofit.adapter.rx.java)
+// implementation(libs.retrofit.converter.moshi)
+// implementation(libs.retrofit.adapter.rx.java)
     // implementation(libs.retrofit.adapter.java8)
 
     // OkHttp core & logging libraries
