@@ -13,6 +13,6 @@ interface AuthRepository {
 
     suspend fun signOut()
 
-    class SignInRequired(message: String, cause: Throwable) :
+    class SignInRequiredException(message: String, cause: Throwable) :
         RuntimeException(message, cause)
 }

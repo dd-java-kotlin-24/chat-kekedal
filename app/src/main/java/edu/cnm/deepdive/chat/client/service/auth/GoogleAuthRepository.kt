@@ -68,7 +68,7 @@ class GoogleAuthRepository @Inject constructor(
                 throw IllegalStateException("Credential is not a Google ID token credential")
             }
         } catch (e: Exception) {
-            throw AuthRepository.SignInRequired("Sign-In required", e)
+            throw AuthRepository.SignInRequiredException("Sign-In required", e)
 
         }
     }
