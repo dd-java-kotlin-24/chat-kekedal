@@ -1,6 +1,7 @@
 package edu.cnm.deepdive.chat.client.viewmodel
 
 import android.app.Activity
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -25,7 +26,14 @@ class UserViewModel @Inject constructor(private val userService: UserService) : 
      * @param activity host activity required to launch or restore the authentication flow.
      */
     fun signIn(activity: Activity) {
-        TODO("Not yet implemented")
+        throwable.postValue(null)
+        userService.signIn(activity).whenComplete { signedInUser, failure ->
+            if (failure == null) {
+                user.postValue(signedInUser)
+            } else {
+                postThrowable(failure)
+            }
+        }
     }
 
     /**
@@ -34,7 +42,13 @@ class UserViewModel @Inject constructor(private val userService: UserService) : 
      * [throwable].
      */
     fun signOut() {
-        TODO("Not yet implemented")
+        throwable.postValue(null)
+        userService.signOut().whenComplete { _, failure ->
+            user.postValue(null)
+            if (failure != null) {
+                postThrowable(failure)
+            }
+        }
     }
 
     /**
@@ -44,8 +58,9 @@ class UserViewModel @Inject constructor(private val userService: UserService) : 
      * @param throwable [Throwable] produced by a sign-in or a sign-out operation.
      */
     private fun postThrowable(throwable: Throwable): Void? {
-        TODO("Not yet implemented")
-
+        Log.e("UserViewModel", "Authentication operation failed", throwable)
+        this.throwable.postValue(throwable)
+        return null
     }
 
 }
