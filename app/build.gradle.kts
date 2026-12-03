@@ -144,10 +144,10 @@ dependencies {
     // implementation(libs.gson)
 
     // Moshi (Square JSON parser) library
-    // implementation(libs.moshi.core)
-    // implementation(libs.moshi.kotlin)
-    // implementation(libs.moshi.kotlin.codegen)
-    // implementation(libs.moshi.adapters)
+     implementation(libs.moshi.core)
+     implementation(libs.moshi.kotlin)
+     ksp(libs.moshi.kotlin.codegen)
+     implementation(libs.moshi.adapters)
 
     // Android/Google authentication libraries
     // implementation(libs.play.auth) // Legacy
