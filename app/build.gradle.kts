@@ -156,16 +156,16 @@ dependencies {
      implementation(libs.googleid)
 
     // Retrofit (REST client) with Gson & RxJava integration
-    // implementation(libs.retrofit.core)
+     implementation(libs.retrofit.core)
     // implementation(libs.retrofit.converter.gson)
-// implementation(libs.retrofit.converter.moshi)
-// implementation(libs.retrofit.adapter.rx.java)
+     implementation(libs.retrofit.converter.moshi)
+    // implementation(libs.retrofit.adapter.rx.java)
     // implementation(libs.retrofit.adapter.java8)
 
     // OkHttp core & logging libraries
     // implementation(libs.okio)
-    // implementation(libs.okhttp)
-    // implementation(libs.logging.interceptor)
+     implementation(libs.okhttp)
+     implementation(libs.logging.interceptor)
 
     // Libraries for JVM-based testing.
     testImplementation(libs.junit.api)
