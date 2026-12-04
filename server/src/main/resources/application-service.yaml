@@ -1,0 +1,26 @@
+server:
+  forward-headers-strategy: framework
+  port: 18181
+  servlet:
+    context-path: /chat
+
+spring:
+  application:
+    name: service
+
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+  web:
+    error:
+      include-message: always
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: "https://accounts.google.com"
+
+#  TODO: Add keys for file upload limits.
+

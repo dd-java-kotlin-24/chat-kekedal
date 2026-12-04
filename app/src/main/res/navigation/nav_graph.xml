@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/chat_fragment">
+
+    <fragment
+        android:id="@+id/chat_fragment"
+        android:name="edu.cnm.deepdive.chat.client.controller.ChatFragment">
+        <action
+            android:id="@+id/show_login_fragment"
+            app:destination="@id/login_fragment"
+            app:popUpTo="@id/chat_fragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/login_fragment"
+        android:name="edu.cnm.deepdive.chat.client.controller.LoginFragment">
+        <action
+            android:id="@+id/show_chat_fragment"
+            app:destination="@id/chat_fragment"
+            app:popUpTo="@id/login_fragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>

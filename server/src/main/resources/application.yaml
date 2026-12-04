@@ -1,3 +1,21 @@
 spring:
   application:
     name: chat-server
+
+  profiles:
+    active:
+      - service
+      - local
+
+  datasource:
+    url: "jdbc:h2:file:./db/chat"
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
